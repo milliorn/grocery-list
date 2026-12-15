@@ -3,9 +3,10 @@
  *
  * This configuration sets up PostCSS with two primary plugins:
  *
- * - tailwindcss:
- *   Processes Tailwind CSS classes based on your tailwind.config.js file,
- *   generating the necessary utility classes for your project.
+ * - @tailwindcss/postcss:
+ *   Tailwind CSS v4 has no config file. It is set up by the
+ *   `@import "tailwindcss"` line in src/styles/index.css and generates the
+ *   utility classes used in the source.
  *
  * - autoprefixer:
  *   Automatically adds vendor prefixes to your CSS rules to ensure compatibility
