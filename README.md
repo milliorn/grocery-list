@@ -150,7 +150,7 @@ grocery-list/
 ├── tsconfig.app.json           # TypeScript config for src/ (strict + extra checks)
 ├── tsconfig.json               # Composite root; references app + node configs
 ├── tsconfig.node.json          # TypeScript config for Vite config file (Node env)
-└── vite.config.ts              # Vite config: React-SWC plugin, base path, PostCSS
+└── vite.config.ts              # Vite config: React-SWC plugin, base path
 ```
 
 ---
@@ -218,7 +218,7 @@ All scripts are defined in `package.json` and run with `npm run <script>`.
 | `prettier-check` | `npx prettier . --check` | Checks that all files match the Prettier formatting rules without changing them. Useful in CI.  |
 | `prettier-write` | `npx prettier . --write` | Formats all files in place according to `.prettierrc`. Run this before committing.              |
 | `tsc-watch`      | `tsc -w`                 | Watches TypeScript files and reports type errors on every save without building.                |
-| `deploy-before`  | `npm run build`          | Alias for `build`. Called automatically by the deploy script to ensure the bundle is fresh.     |
+| `predeploy`      | `npm run build`          | Runs automatically before `deploy` (npm `pre` hook) so the bundle is always fresh.              |
 | `deploy`         | `gh-pages -d dist`       | Pushes the `dist/` directory to the `gh-pages` branch, publishing the site to GitHub Pages.     |
 
 ---
@@ -366,9 +366,6 @@ import react from "@vitejs/plugin-react-swc"
 
 export default defineConfig({
   plugins: [react()], // SWC-powered JSX transform + Fast Refresh
-  css: {
-    postcss: "./postcss.config.cjs" // Points PostCSS at the CJS config file
-  },
   base: "/grocery-list/" // Required for GitHub Pages sub-path hosting
 })
 ```
@@ -377,6 +374,7 @@ Key points:
 
 - **SWC** replaces Babel as the JSX/TS transpiler, making builds and HMR significantly faster.
 - The `base` option is set to `/grocery-list/` to match the GitHub Pages URL. If you self-host at a root domain, change this to `"/"`.
+- There is no `css.postcss` setting: Vite finds `postcss.config.cjs` in the project root on its own.
 
 ### TypeScript
 
@@ -508,7 +506,7 @@ The `base: "/grocery-list/"` setting in `vite.config.ts` ensures all asset paths
 npm run deploy
 ```
 
-This runs `deploy-before` (which runs `build`) first, then pushes to `gh-pages`.
+npm runs `predeploy` (which runs `build`) first, then `deploy` pushes to `gh-pages`.
 
 ### Self-hosting on a custom domain or root path
 
