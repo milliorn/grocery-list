@@ -31,10 +31,6 @@ jobs:
     if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}
     env:
       PR_URL: ${{ github.event.pull_request.html_url }}
-      # gh uses GH_TOKEN for review, merge, and close. GITHUB_TOKEN's scope
-      # comes from the permissions block above: pull-requests: write to
-      # approve/close, contents: write so `gh pr merge --auto` can enable
-      # auto-merge.
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
