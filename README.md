@@ -218,7 +218,7 @@ All scripts are defined in `package.json` and run with `npm run <script>`.
 | `prettier-check` | `npx prettier . --check` | Checks that all files match the Prettier formatting rules without changing them. Useful in CI.  |
 | `prettier-write` | `npx prettier . --write` | Formats all files in place according to `.prettierrc`. Run this before committing.              |
 | `tsc-watch`      | `tsc -w`                 | Watches TypeScript files and reports type errors on every save without building.                |
-| `deploy-before`  | `npm run build`          | Alias for `build`. Called automatically by the deploy script to ensure the bundle is fresh.     |
+| `predeploy`      | `npm run build`          | Runs automatically before `deploy` (npm `pre` hook) so the bundle is always fresh.              |
 | `deploy`         | `gh-pages -d dist`       | Pushes the `dist/` directory to the `gh-pages` branch, publishing the site to GitHub Pages.     |
 
 ---
@@ -508,7 +508,7 @@ The `base: "/grocery-list/"` setting in `vite.config.ts` ensures all asset paths
 npm run deploy
 ```
 
-This runs `deploy-before` (which runs `build`) first, then pushes to `gh-pages`.
+npm runs `predeploy` (which runs `build`) first, then `deploy` pushes to `gh-pages`.
 
 ### Self-hosting on a custom domain or root path
 
