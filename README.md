@@ -150,7 +150,7 @@ grocery-list/
 ├── tsconfig.app.json           # TypeScript config for src/ (strict + extra checks)
 ├── tsconfig.json               # Composite root; references app + node configs
 ├── tsconfig.node.json          # TypeScript config for Vite config file (Node env)
-└── vite.config.ts              # Vite config: React-SWC plugin, base path, PostCSS
+└── vite.config.ts              # Vite config: React-SWC plugin, base path
 ```
 
 ---
@@ -366,9 +366,6 @@ import react from "@vitejs/plugin-react-swc"
 
 export default defineConfig({
   plugins: [react()], // SWC-powered JSX transform + Fast Refresh
-  css: {
-    postcss: "./postcss.config.cjs" // Points PostCSS at the CJS config file
-  },
   base: "/grocery-list/" // Required for GitHub Pages sub-path hosting
 })
 ```
@@ -377,6 +374,7 @@ Key points:
 
 - **SWC** replaces Babel as the JSX/TS transpiler, making builds and HMR significantly faster.
 - The `base` option is set to `/grocery-list/` to match the GitHub Pages URL. If you self-host at a root domain, change this to `"/"`.
+- There is no `css.postcss` setting: Vite finds `postcss.config.cjs` in the project root on its own.
 
 ### TypeScript
 
