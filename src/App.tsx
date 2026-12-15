@@ -198,14 +198,14 @@ function App(): JSX.Element {
         icon: "success",
         title: "Success!",
         text: "Item updated!"
-      })
+      }).catch(console.error)
     } catch {
       setItems(previousItems)
       void Swal.fire({
         icon: "error",
         title: "Error!",
         text: "Failed to update item. Storage may be full."
-      })
+      }).catch(console.error)
     }
   }
 
