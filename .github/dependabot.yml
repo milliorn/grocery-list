@@ -7,6 +7,12 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    # Actions are pinned to exact SHAs, so every minor/patch release is a
+    # separate update. Group them into one monthly PR.
+    groups:
+      actions:
+        patterns:
+          - "*"
 
   - package-ecosystem: "npm"
     directory: "/"
