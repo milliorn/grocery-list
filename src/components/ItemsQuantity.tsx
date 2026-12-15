@@ -16,12 +16,12 @@ function ItemsQuantity({ item }: ItemsQuantityProps): JSX.Element {
     <div className="text-zinc-900">
       {/* Display the item name with label */}
       <p className="sm:text-lg md:text-xl lg:text-2xl xl:text-3xl">
-        <span className="font-bold itemBold">Item: </span>
+        <span className="font-bold">Item: </span>
         <span>{item.text}</span>
       </p>
       {/* Display the item quantity with label */}
       <p className="sm:text-lg md:text-xl lg:text-2xl xl:text-3xl">
-        <span className="font-bold itemBold">Quantity: </span>
+        <span className="font-bold">Quantity: </span>
         {item.quantity}
       </p>
     </div>

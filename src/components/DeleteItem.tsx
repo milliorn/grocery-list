@@ -18,7 +18,7 @@ function DeleteItem({ onDelete, item }: DeleteItemProps): JSX.Element {
       <button
         type="button"
         aria-label="Delete item"
-        className="my-1.5 text-red-500 cursor-pointer delIcon bg-transparent border-none p-0"
+        className="my-1.5 text-red-500 cursor-pointer bg-transparent border-none p-0"
         onClick={() => onDelete(item.id)}
       >
         <svg

@@ -70,9 +70,9 @@ function AddGroceryItem({ onSave }: AddGroceryItemProps): JSX.Element {
   }
 
   return (
-    <form className="mb-4 add-form" onSubmit={onSubmit}>
+    <form className="mb-4" onSubmit={onSubmit}>
       {/* Input for the grocery item name */}
-      <div className="mx-0 my-4 form-control">
+      <div className="mx-0 my-4">
         <label
           htmlFor="item-text"
           className="block text-xl sm:text-2xl md:text-3xl"
@@ -90,7 +90,7 @@ function AddGroceryItem({ onSave }: AddGroceryItemProps): JSX.Element {
       </div>
 
       {/* Input for the grocery item quantity */}
-      <div className="mx-0 my-4 form-control">
+      <div className="mx-0 my-4">
         <label
           htmlFor="item-quantity"
           className="block text-xl sm:text-2xl md:text-3xl"
@@ -110,7 +110,7 @@ function AddGroceryItem({ onSave }: AddGroceryItemProps): JSX.Element {
       {/* Submit button to add the item */}
       <input
         type="submit"
-        className="block w-full px-5 py-3 m-1 text-base no-underline border border-none rounded-md cursor-pointer sm:text-lg md:text-xl lg:text-2xl btn btn-block bg-zinc-600 text-zinc-50 focus:text-zinc-50 focus:outline-none"
+        className="block w-full px-5 py-3 m-1 text-base no-underline border border-none rounded-md cursor-pointer sm:text-lg md:text-xl lg:text-2xl bg-zinc-600 text-zinc-50 focus:text-zinc-50 focus:outline-none"
         value="Add Item"
       />
     </form>

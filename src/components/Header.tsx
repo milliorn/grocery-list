@@ -15,9 +15,9 @@ import Button from "./Button"
  */
 function Header({ showForm, changeTextAndColor }: HeaderProps): JSX.Element {
   return (
-    <header className="flex items-center justify-between mb-4 header">
+    <header className="flex items-center justify-between mb-4">
       {/* App title */}
-      <h1 className="font-serif text-xl app-header sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl">
+      <h1 className="font-serif text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl">
         Grocery List
       </h1>
       {/*

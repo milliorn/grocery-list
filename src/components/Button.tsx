@@ -22,7 +22,7 @@ function Button({ color, text, onClick }: ButtonProps): JSX.Element {
     <button
       type="button"
       onClick={onClick}
-      className={`inline-block px-5 py-3 m-1 text-sm no-underline border border-none rounded-md cursor-pointer sm:text-base btn ${COLOR_CLASS[color]} text-zinc-50 focus:text-zinc-50 focus:outline-none md:text-lg lg:text-xl xl:text-2xl 2xl:text-3xl`}
+      className={`inline-block px-5 py-3 m-1 text-sm no-underline border border-none rounded-md cursor-pointer sm:text-base ${COLOR_CLASS[color]} text-zinc-50 focus:text-zinc-50 focus:outline-none md:text-lg lg:text-xl xl:text-2xl 2xl:text-3xl`}
     >
       {text}
     </button>
